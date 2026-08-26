@@ -366,15 +366,15 @@ export type DemoVideo = {
    */
   src: string | null;
   poster: string | null; // image d'aperçu (optionnel) — URL distante ou /images/...
-  duration: string | null; // ex : "1:42"
-  generated?: boolean; // true = aperçu conceptuel généré par IA (pas une capture du produit réel)
+  duration: string | null; // ex : "1:42" — optionnel, sinon lu automatiquement depuis la vidéo
   accent: string; // emerald | cyan | indigo
 };
 
 /**
  * Vidéos de démo des projets.
- * Pour activer une démo, remplissez simplement `src` (et éventuellement `poster` / `duration`).
+ * Pour activer une démo, remplissez simplement `src` (et éventuellement `poster`).
  * En attendant, `src: null` affiche un placeholder élégant "Démo en préparation".
+ * La durée affichée est lue automatiquement depuis la vidéo (`duration` = repli optionnel).
  */
 export const demoVideos: DemoVideo[] = [
   {
@@ -384,8 +384,7 @@ export const demoVideos: DemoVideo[] = [
     kicker: "Dashboard temps réel : prévisions 7j/30j, KPIs, comparaison réel vs prédit.",
     src: "/videos/plateforme.mp4",
     poster: "/videos/plateforme.jpg",
-    duration: "0:12",
-    generated: true,
+    duration: null,
     accent: "emerald",
   },
   {
@@ -395,8 +394,7 @@ export const demoVideos: DemoVideo[] = [
     kicker: "Conversation avec Gemini, génération de quiz et corrections automatiques.",
     src: "/videos/eduassistant.mp4",
     poster: "/videos/eduassistant.jpg",
-    duration: "0:12",
-    generated: true,
+    duration: null,
     accent: "cyan",
   },
   {
@@ -406,8 +404,7 @@ export const demoVideos: DemoVideo[] = [
     kicker: "EDA, feature engineering, modélisation et évaluation des modèles.",
     src: "/videos/mllab.mp4",
     poster: "/videos/mllab.jpg",
-    duration: "0:12",
-    generated: true,
+    duration: null,
     accent: "indigo",
   },
 ];

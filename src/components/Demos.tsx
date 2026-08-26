@@ -255,10 +255,10 @@ function DemoPlayer({ demo }: { demo: DemoVideo }) {
         <span className="rounded-md border border-white/15 bg-ink-950/70 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur">
           Démo
         </span>
-        {demo.duration && (
+        {(duration > 0 || demo.duration) && (
           <span className="flex items-center gap-1 rounded-md border border-white/15 bg-ink-950/70 px-2 py-1 font-mono text-[10px] text-slate-200 backdrop-blur">
             <ClockIcon className="h-3 w-3" />
-            {demo.duration}
+            {duration > 0 ? fmt(duration) : demo.duration}
           </span>
         )}
       </div>
@@ -372,11 +372,6 @@ export default function Demos() {
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
                     {ready ? "Démo disponible" : "À venir"}
                   </span>
-                  {demo.generated && (
-                    <span className="rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-amber-300">
-                      Aperçu IA
-                    </span>
-                  )}
                 </div>
                 <h3 className="mt-3 font-display text-lg font-bold leading-snug text-white">
                   {demo.projectTitle}
@@ -402,13 +397,6 @@ export default function Demos() {
           );
         })}
       </div>
-
-      <p className="reveal mt-8 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600">
-        Lecture automatique muette — barre de contrôle : pause, progression, son et plein écran
-      </p>
-      <p className="reveal mt-2 text-center text-[12px] leading-relaxed text-slate-600">
-        Aperçus conceptuels générés par IA à titre d'illustration — à remplacer par les captures réelles de vos projets.
-      </p>
     </Section>
   );
 }
