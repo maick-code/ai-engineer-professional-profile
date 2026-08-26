@@ -353,6 +353,65 @@ export const projects: Project[] = [
   },
 ];
 
+export type DemoVideo = {
+  id: string;
+  projectId: string; // correspond à l'id d'un projet (pour le lien vers la fiche)
+  projectTitle: string; // titre affiché sur la carte
+  kicker: string; // description courte du contenu de la démo
+  /**
+   * URL de la vidéo de démo (.mp4 ou .webm).
+   * - Fichier local du repo : "/videos/plateforme.mp4" (dossier public/videos/)
+   * - URL distante          : "https://exemple.com/demo.mp4"
+   * - null                  : affiche le placeholder "Démo en préparation"
+   */
+  src: string | null;
+  poster: string | null; // image d'aperçu (optionnel) — URL distante ou /images/...
+  duration: string | null; // ex : "1:42"
+  generated?: boolean; // true = aperçu conceptuel généré par IA (pas une capture du produit réel)
+  accent: string; // emerald | cyan | indigo
+};
+
+/**
+ * Vidéos de démo des projets.
+ * Pour activer une démo, remplissez simplement `src` (et éventuellement `poster` / `duration`).
+ * En attendant, `src: null` affiche un placeholder élégant "Démo en préparation".
+ */
+export const demoVideos: DemoVideo[] = [
+  {
+    id: "demo-plateforme",
+    projectId: "plateforme",
+    projectTitle: "Plateforme de prévision de la demande énergétique",
+    kicker: "Dashboard temps réel : prévisions 7j/30j, KPIs, comparaison réel vs prédit.",
+    src: "/videos/plateforme.mp4",
+    poster: "/videos/plateforme.jpg",
+    duration: "0:12",
+    generated: true,
+    accent: "emerald",
+  },
+  {
+    id: "demo-eduassistant",
+    projectId: "eduassistant",
+    projectTitle: "EduAssistant — Chatbot éducatif intelligent",
+    kicker: "Conversation avec Gemini, génération de quiz et corrections automatiques.",
+    src: "/videos/eduassistant.mp4",
+    poster: "/videos/eduassistant.jpg",
+    duration: "0:12",
+    generated: true,
+    accent: "cyan",
+  },
+  {
+    id: "demo-ml-lab",
+    projectId: "ml-lab",
+    projectTitle: "Machine Learning & Data Science Lab",
+    kicker: "EDA, feature engineering, modélisation et évaluation des modèles.",
+    src: "/videos/mllab.mp4",
+    poster: "/videos/mllab.jpg",
+    duration: "0:12",
+    generated: true,
+    accent: "indigo",
+  },
+];
+
 export type Capability = {
   id: string;
   title: string;
@@ -566,6 +625,7 @@ export const navLinks = [
   { id: "profil", label: "Profil" },
   { id: "competences", label: "Compétences" },
   { id: "projets", label: "Projets" },
+  { id: "demos", label: "Démos" },
   { id: "capacites", label: "Capacités IA" },
   { id: "parcours", label: "Parcours" },
   { id: "certifications", label: "Certifications" },

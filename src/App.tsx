@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import Profile from "./components/Profile";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import Demos from "./components/Demos";
 import Capabilities from "./components/Capabilities";
 import Experience from "./components/Experience";
 import Credentials from "./components/Credentials";
@@ -72,6 +73,7 @@ export default function App() {
         <Profile />
         <Skills />
         <Projects />
+        <Demos />
         <Capabilities />
         <Experience />
         <Credentials />

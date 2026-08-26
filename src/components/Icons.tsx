@@ -110,6 +110,39 @@ export const ArrowIcon = ({ className }: P) =>
     className,
   );
 
+export const PlayIcon = ({ className }: P) => (
+  <svg className={className ?? base} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8.5 5.9a1 1 0 0 1 1.5-.87l9 5.2a1 1 0 0 1 0 1.74l-9 5.2a1 1 0 0 1-1.5-.87Z" />
+  </svg>
+);
+
+export const VolumeIcon = ({ className }: P) =>
+  svg(
+    <>
+      <path d="M11 5 6.5 9H3v6h3.5L11 19Z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12" />
+    </>,
+    className,
+  );
+
+export const VolumeMutedIcon = ({ className }: P) =>
+  svg(
+    <>
+      <path d="M11 5 6.5 9H3v6h3.5L11 19Z" />
+      <path d="m16 9 5 6M21 9l-5 6" />
+    </>,
+    className,
+  );
+
+export const ClockIcon = ({ className }: P) =>
+  svg(
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 3" />
+    </>,
+    className,
+  );
+
 export const SparkIcon = ({ className }: P) =>
   svg(
     <>
