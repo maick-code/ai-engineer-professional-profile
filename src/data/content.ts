@@ -360,10 +360,9 @@ export type DemoVideo = {
   kicker: string; // description courte du contenu de la démo
   /**
    * URL de la vidéo de démo (.mp4 ou .webm).
-   * - Fichier local du repo    : "/videos/plateforme.mp4" (dossier public/videos/)
-   * - Cloudinary (recommandé)  : "https://res.cloudinary.com/<cloud>/video/upload/v1/demo.mp4"
-   * - YouTube direct (mp4)     : "https://www.youtube.com/watch?v=..." (voir note en bas)
-   * - null                     : affiche le placeholder "Démo en préparation"
+   * - Fichier local du repo : "/videos/plateforme.mp4" (dossier public/videos/)
+   * - URL distante          : "https://exemple.com/demo.mp4"
+   * - null                  : affiche le placeholder "Démo en préparation"
    */
   src: string | null;
   poster: string | null; // image d'aperçu (optionnel) — URL distante ou /images/...
